@@ -1,0 +1,10 @@
+name = Android Chrome Shortcut
+description = Ensure your Backdrop CMS website can be saved as a shortcut rather than installed as an app with Chrome on Android.
+backdrop = 1.x
+type = module
+
+maintainers[yorkshire-pudding] = Martin Price
+
+package = Appearance
+tags[] = User interface
+tags[] = Mobile

@@ -1,0 +1,26 @@
+<?php
+/**
+ * @file
+ * Android Chrome Shortcut module file.
+ */
+
+/**
+ * Define the location for the site manifest.
+ */
+define('ANDROID_CHROME_SHORTCUT_MANIFEST_LOCATION', 'site.webmanifest');
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function android_chrome_shortcut_preprocess_page(&$variables) {
+
+  $wrapper = file_stream_wrapper_get_instance_by_uri('public://');
+  if ($wrapper instanceof BackdropLocalStreamWrapper) {
+    $relative_path = '/' . $wrapper->getDirectoryPath() . '/'. ANDROID_CHROME_SHORTCUT_MANIFEST_LOCATION;
+    $attributes = array(
+      'rel' => 'manifest',
+      'href' => $relative_path,
+    );
+    backdrop_add_html_head_link($attributes);
+  }
+}

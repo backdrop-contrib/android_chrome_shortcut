@@ -1,0 +1,27 @@
+<?php
+/**
+ * @file
+ * Android Chrome Shortcut install file.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function android_chrome_shortcut_install() {
+  $site_manifest = array(
+    'name' => config_get('system.core', 'site_name'),
+    'display' => 'browser',
+  );
+  $file_path = backdrop_realpath(file_build_uri(ANDROID_CHROME_SHORTCUT_MANIFEST_LOCATION));
+  $file_contents = backdrop_json_encode($site_manifest, TRUE);
+  file_unmanaged_save_data($file_contents, $file_path, FILE_EXISTS_REPLACE);
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function android_chrome_shortcut_uninstall() {
+  module_load_include('module', 'android_chrome_shortcut');
+  $file_path = backdrop_realpath(file_build_uri(ANDROID_CHROME_SHORTCUT_MANIFEST_LOCATION));
+  file_unmanaged_delete($file_path);
+}
